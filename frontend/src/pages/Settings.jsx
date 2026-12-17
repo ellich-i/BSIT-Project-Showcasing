@@ -168,8 +168,9 @@ export default function Settings({ user, onUserUpdated }) {
       const formData = new FormData()
       formData.append('avatar', avatarFile)
 
+      // POST, not PUT: PHP cannot read a file upload that is sent with PUT.
       const data = await apiRequest('/avatar', {
-        method: 'PUT',
+        method: 'POST',
         body: formData,
       })
 
