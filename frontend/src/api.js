@@ -62,10 +62,12 @@ export async function apiPatch(path, body = {}) {
 }
 
 // NEW: for sending a form with text and an image (used by Edit).
-// method is 'POST' or 'PATCH', and formData is a FormData object.
+// formData is a FormData object. The 'method' argument is kept so callers do not
+// change, but a file upload is always sent as POST: PHP (Laravel) cannot read a
+// multipart body that is sent with PATCH or PUT. The API accepts POST for edits.
 export async function apiSendForm(path, method, formData) {
   const response = await fetch(`${API_BASE}${path}`, {
-    method,
+    method: 'POST',
     credentials: 'include',
     body: formData,
   })
